@@ -89,10 +89,35 @@
   <div id="bookRecords"></div>
 </section>
   
-  <section id="social" class="section hidden">
+<section id="social" class="section hidden">
   <h2>Social Media Verification</h2>
-  <p>Check claims shared on social media.</p>
-</section>
+
+  <form id="socialForm">
+    <label>Platform</label>
+    <select id="socialPlatform" required>
+      <option value="">Select platform</option>
+      <option>Facebook</option>
+      <option>Telegram</option>
+      <option>YouTube</option>
+      <option>TikTok</option>
+      <option>Other</option>
+    </select>
+
+    <label>Post URL (Optional)</label>
+    <input type="url" id="socialURL" placeholder="Enter post link">
+
+    <label>Claim to Verify</label>
+    <textarea id="socialClaim" required placeholder="Enter the claim"></textarea>
+
+    <label>Evidence or Reference</label>
+    <textarea id="socialEvidence" required placeholder="Enter evidence"></textarea>
+
+    <button type="submit">Save Social Media Record</button>
+  </form>
+
+  <h3>Saved Social Media Records</h3>
+  <div id="socialRecords"></div>
+</section>  
 
 <section id="news" class="section hidden">
   <h2>News Verification</h2>
