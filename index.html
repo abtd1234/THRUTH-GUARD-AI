@@ -33,8 +33,34 @@
 </section>
 
 <section id="history" class="section hidden">
-  <h2>Historical Documents</h2>
-  <p>Verify historical records and manuscripts.</p>
+  <h2>Historical Documents Verification</h2>
+
+  <form id="historyForm">
+    <label>Document Title</label>
+    <input type="text" id="docTitle" required
+      placeholder="Enter document title">
+
+    <label>Author</label>
+    <input type="text" id="docAuthor"
+      placeholder="Enter author name">
+
+    <label>Publication Year</label>
+    <input type="number" id="docYear"
+      placeholder="Enter year">
+
+    <label>Historical Claim</label>
+    <textarea id="docClaim" required
+      placeholder="Enter the historical claim"></textarea>
+
+    <label>Evidence Source</label>
+    <textarea id="docEvidence" required
+      placeholder="Enter source or reference"></textarea>
+
+    <button type="submit">Save Verification Record</button>
+  </form>
+
+  <h3>Saved Historical Records</h3>
+  <div id="historyRecords"></div>
 </section>
 
 <section id="books" class="section hidden">
