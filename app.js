@@ -370,3 +370,213 @@ function refreshReports() {
 document.addEventListener("DOMContentLoaded", function () {
   refreshReports();
 });
+// ======================================
+// TRUTHGUARD AI - ADMIN VERIFICATION
+// ======================================
+
+const adminCollections = [
+  {
+    name: "Historical Document",
+    key: "truthguard_history"
+  },
+  {
+    name: "Book",
+    key: "truthguard_books"
+  },
+  {
+    name: "Social Media",
+    key: "truthguard_social"
+  },
+  {
+    name: "News",
+    key: "truthguard_news"
+  }
+];
+
+// Prepare records for admin review
+function prepareAdminRecords() {
+
+  adminCollections.forEach(collection => {
+
+    let records = JSON.parse(
+      localStorage.getItem(collection.key) || "[]"
+    );
+
+    let changed = false;
+
+    records.forEach((record, index) => {
+
+      if (!record.id) {
+        record.id = Date.now() + "-" + index + "-" +
+          Math.random().toString(36).slice(2, 8);
+        changed = true;
+      }
+
+      if (!record.status) {
+        record.status = "Pending Review";
+        changed = true;
+      }
+
+    });
+
+    if (changed) {
+      localStorage.setItem(
+        collection.key,
+        JSON.stringify(records)
+      );
+    }
+
+  });
+}
+
+// Load admin records
+function loadAdminRecords() {
+
+  prepareAdminRecords();
+
+  const container = document.getElementById("adminRecords");
+
+  if (!container) return;
+
+  container.innerHTML = "";
+
+  let pending = 0;
+  let approved = 0;
+  let rejected = 0;
+
+  adminCollections.forEach(collection => {
+
+    const records = JSON.parse(
+      localStorage.getItem(collection.key) || "[]"
+    );
+
+    records.forEach(record => {
+
+      if (record.status === "Pending Review") pending++;
+      if (record.status === "Approved") approved++;
+      if (record.status === "Rejected") rejected++;
+
+      const card = document.createElement("div");
+
+      card.style.border = "1px solid #ccc";
+      card.style.padding = "15px";
+      card.style.margin = "12px 0";
+      card.style.borderRadius = "8px";
+
+      const title = document.createElement("h3");
+      title.textContent = collection.name;
+
+      const details = document.createElement("p");
+      details.textContent =
+        record.title ||
+        record.platform ||
+        record.claim ||
+        "Untitled Record";
+
+      const status = document.createElement("p");
+      status.textContent = "Status: " + record.status;
+
+      const approveBtn = document.createElement("button");
+      approveBtn.textContent = "Approve";
+      approveBtn.onclick = () =>
+        updateAdminStatus(
+          collection.key,
+          record.id,
+          "Approved"
+        );
+
+      const rejectBtn = document.createElement("button");
+      rejectBtn.textContent = "Reject";
+      rejectBtn.onclick = () =>
+        updateAdminStatus(
+          collection.key,
+          record.id,
+          "Rejected"
+        );
+
+      const reviewBtn = document.createElement("button");
+      reviewBtn.textContent = "Under Review";
+      reviewBtn.onclick = () =>
+        updateAdminStatus(
+          collection.key,
+          record.id,
+          "Under Review"
+        );
+
+      card.appendChild(title);
+      card.appendChild(details);
+      card.appendChild(status);
+      card.appendChild(approveBtn);
+      card.appendChild(rejectBtn);
+      card.appendChild(reviewBtn);
+
+      container.appendChild(card);
+
+    });
+
+  });
+
+  document.getElementById("adminPendingCount").textContent = pending;
+  document.getElementById("adminApprovedCount").textContent = approved;
+  document.getElementById("adminRejectedCount").textContent = rejected;
+}
+
+// Update verification status
+function updateAdminStatus(key, recordId, newStatus) {
+
+  const records = JSON.parse(
+    localStorage.getItem(key) || "[]"
+  );
+
+  const index = records.findIndex(
+    record => record.id === recordId
+  );
+
+  if (index === -1) {
+    alert("Record not found!");
+    return;
+  }
+
+  const oldStatus = records[index].status;
+
+  records[index].status = newStatus;
+
+  records[index].reviewDate =
+    new Date().toLocaleString();
+
+  localStorage.setItem(
+    key,
+    JSON.stringify(records)
+  );
+
+  // Save verification history
+  let history = JSON.parse(
+    localStorage.getItem("truthguard_admin_history") || "[]"
+  );
+
+  history.push({
+    recordId: recordId,
+    category: key,
+    oldStatus: oldStatus,
+    newStatus: newStatus,
+    date: new Date().toLocaleString()
+  });
+
+  localStorage.setItem(
+    "truthguard_admin_history",
+    JSON.stringify(history)
+  );
+
+  loadAdminRecords();
+  refreshReports();
+
+  alert("Status updated: " + newStatus);
+}
+
+// Initialize Admin System
+document.addEventListener("DOMContentLoaded", function () {
+
+  prepareAdminRecords();
+  loadAdminRecords();
+
+});
