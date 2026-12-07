@@ -121,3 +121,69 @@ function escapeHTML(value) {
     }[char];
   });
 }
+
+// BOOK VERIFICATION
+
+document.addEventListener("DOMContentLoaded", function () {
+  const bookForm = document.getElementById("bookForm");
+  if (!bookForm) return;
+
+  bookForm.addEventListener("submit", function (event) {
+    event.preventDefault();
+
+    const record = {
+      title: document.getElementById("bookTitle").value.trim(),
+      author: document.getElementById("bookAuthor").value.trim(),
+      year: document.getElementById("bookYear").value,
+      claim: document.getElementById("bookClaim").value.trim(),
+      evidence: document.getElementById("bookEvidence").value.trim(),
+      date: new Date().toLocaleDateString()
+    };
+
+    let records = JSON.parse(
+      localStorage.getItem("truthguard_books") || "[]"
+    );
+
+    records.push(record);
+
+    localStorage.setItem(
+      "truthguard_books",
+      JSON.stringify(records)
+    );
+
+    displayBookRecords();
+    bookForm.reset();
+
+    alert("Book record saved successfully!");
+  });
+
+  displayBookRecords();
+});
+
+function displayBookRecords() {
+  const container = document.getElementById("bookRecords");
+  if (!container) return;
+
+  const records = JSON.parse(
+    localStorage.getItem("truthguard_books") || "[]"
+  );
+
+  container.innerHTML = "";
+
+  records.forEach(function (record) {
+    const item = document.createElement("div");
+
+    item.innerHTML = `
+      <h3>${escapeHTML(record.title)}</h3>
+      <p>Author: ${escapeHTML(record.author)}</p>
+      <p>Year: ${escapeHTML(record.year)}</p>
+      <p>Claim: ${escapeHTML(record.claim)}</p>
+      <p>Evidence: ${escapeHTML(record.evidence)}</p>
+      <p>Saved: ${escapeHTML(record.date)}</p>
+      <p>Status: Pending Review</p>
+      <hr>
+    `;
+
+    container.appendChild(item);
+  });
+}
