@@ -615,6 +615,7 @@ function displayAdminRecords() {
   document.addEventListener("DOMContentLoaded", function() {
   displayAdminRecords();
 });
+updateVerificationStatistics();  
 
   container.innerHTML = "";
 
