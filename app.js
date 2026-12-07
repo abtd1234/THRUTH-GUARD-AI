@@ -641,3 +641,24 @@ function displayAdminRecords() {
     container.appendChild(item);
   });
 }
+function updateVerificationStatistics() {
+  const records = JSON.parse(
+    localStorage.getItem("truthguard_news") || "[]"
+  );
+
+  const total = records.length;
+  const pending = records.filter(r =>
+    !r.status || r.status === "Pending"
+  ).length;
+  const approved = records.filter(r =>
+    r.status === "Approved"
+  ).length;
+  const rejected = records.filter(r =>
+    r.status === "Rejected"
+  ).length;
+
+  document.getElementById("totalNews").textContent = total;
+  document.getElementById("pendingNews").textContent = pending;
+  document.getElementById("approvedNews").textContent = approved;
+  document.getElementById("rejectedNews").textContent = rejected;
+}
