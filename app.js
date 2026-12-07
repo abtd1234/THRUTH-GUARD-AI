@@ -516,9 +516,11 @@ function loadAdminRecords() {
 
   });
 
-  document.getElementById("adminPendingCount").textContent = pending;
+document.getElementById("adminPendingCount").textContent = pending;
   document.getElementById("adminApprovedCount").textContent = approved;
   document.getElementById("adminRejectedCount").textContent = rejected;
+
+  updateVerificationStatistics();
 }
 
 // Update verification status
