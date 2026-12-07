@@ -315,3 +315,58 @@ function displayNewsRecords() {
     container.appendChild(item);
   });
 }
+// VERIFICATION REPORTS
+
+function refreshReports() {
+  const history = JSON.parse(
+    localStorage.getItem("truthguard_history") || "[]"
+  );
+
+  const books = JSON.parse(
+    localStorage.getItem("truthguard_books") || "[]"
+  );
+
+  const social = JSON.parse(
+    localStorage.getItem("truthguard_social") || "[]"
+  );
+
+  const news = JSON.parse(
+    localStorage.getItem("truthguard_news") || "[]"
+  );
+
+  document.getElementById("historyCount").textContent = history.length;
+  document.getElementById("bookCount").textContent = books.length;
+  document.getElementById("socialCount").textContent = social.length;
+  document.getElementById("newsCount").textContent = news.length;
+
+  const total = history.length + books.length + social.length + news.length;
+
+  document.getElementById("totalCount").textContent = total;
+
+  const container = document.getElementById("reportRecords");
+  container.innerHTML = "";
+
+  const allRecords = [
+    ...history.map(r => ({...r, category: "Historical Document"})),
+    ...books.map(r => ({...r, category: "Book"})),
+    ...social.map(r => ({...r, category: "Social Media"})),
+    ...news.map(r => ({...r, category: "News"}))
+  ];
+
+  allRecords.forEach(record => {
+    const item = document.createElement("div");
+
+    item.innerHTML = `
+      <h3>${escapeHTML(record.category)}</h3>
+      <p>${escapeHTML(record.title || record.claim || "")}</p>
+      <p>Status: Pending Review</p>
+      <hr>
+    `;
+
+    container.appendChild(item);
+  });
+}
+
+document.addEventListener("DOMContentLoaded", function () {
+  refreshReports();
+});
