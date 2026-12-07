@@ -603,28 +603,29 @@ function updateNewsStatus(index, status) {
   displayNewsRecords();
   displayHistoryRecords();
 }
-
 function displayAdminRecords() {
   const container = document.getElementById("adminRecords");
-
   if (!container) return;
 
   const records = JSON.parse(
     localStorage.getItem("truthguard_news") || "[]"
   );
-  document.addEventListener("DOMContentLoaded", function() {
-  displayAdminRecords();
-});
-updateVerificationStatistics();  
 
   container.innerHTML = "";
+
+  if (records.length === 0) {
+    container.innerHTML = "<p>No news records available.</p>";
+    return;
+  }
 
   records.forEach(function(record, index) {
     const item = document.createElement("div");
 
     item.innerHTML = `
       <h3>${escapeHTML(record.title || "Untitled")}</h3>
-      <p>Status: ${escapeHTML(record.status || "Pending")}</p>
+      <p>Organization: ${escapeHTML(record.organization || "")}</p>
+      <p>Claim: ${escapeHTML(record.claim || "")}</p>
+      <p>Status: <strong>${escapeHTML(record.status || "Pending Review")}</strong></p>
 
       <button onclick="updateNewsStatus(${index}, 'Under Review')">
         Under Review
@@ -637,11 +638,14 @@ updateVerificationStatistics();
       <button onclick="updateNewsStatus(${index}, 'Rejected')">
         Reject
       </button>
+
+      <hr>
     `;
 
     container.appendChild(item);
   });
 }
+
 function updateVerificationStatistics() {
   const records = JSON.parse(
     localStorage.getItem("truthguard_news") || "[]"
