@@ -612,6 +612,9 @@ function displayAdminRecords() {
   const records = JSON.parse(
     localStorage.getItem("truthguard_news") || "[]"
   );
+  document.addEventListener("DOMContentLoaded", function() {
+  displayAdminRecords();
+});
 
   container.innerHTML = "";
 
