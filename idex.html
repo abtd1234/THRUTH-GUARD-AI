@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#10243a">
+  <title>TRUTHGUARD AI</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+  <h1>TRUTHGUARD AI</h1>
+  <p>AI-Assisted Information Verification System</p>
+  <button onclick="changeLanguage()">English / አማርኛ</button>
+</header>
+
+<nav>
+  <button onclick="showSection('dashboard')">Dashboard</button>
+  <button onclick="showSection('history')">Historical Documents</button>
+  <button onclick="showSection('books')">Book Verification</button>
+  <button onclick="showSection('social')">Social Media</button>
+  <button onclick="showSection('news')">News Verification</button>
+  <button onclick="showSection('reports')">Reports</button>
+</nav>
+
+<main>
+
+<section id="dashboard" class="section">
+  <h2 class="en">Verification Dashboard</h2>
+  <h2 class="am hidden">የማረጋገጫ ዳሽቦርድ</h2>
+  <p>Welcome to TRUTHGUARD AI.</p>
+</section>
+
+<section id="history" class="section hidden">
+  <h2>Historical Documents</h2>
+  <p>Verify historical records and manuscripts.</p>
+</section>
+
+<section id="books" class="section hidden">
+  <h2>Book Verification</h2>
+  <p>Examine books and historical references.</p>
+</section>
+
+<section id="social" class="section hidden">
+  <h2>Social Media Verification</h2>
+  <p>Check claims shared on social media.</p>
+</section>
+
+<section id="news" class="section hidden">
+  <h2>News Verification</h2>
+  <p>Compare news reports with reliable sources.</p>
+</section>
+
+<section id="reports" class="section hidden">
+  <h2>Verification Reports</h2>
+  <p>Review verification results and evidence.</p>
+</section>
+
+</main>
+
+<script src="app.js"></script>
+</body>
+</html>
