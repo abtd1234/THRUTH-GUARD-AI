@@ -250,3 +250,68 @@ function displaySocialRecords() {
     container.appendChild(item);
   });
 }
+// NEWS VERIFICATION
+
+document.addEventListener("DOMContentLoaded", function () {
+  const newsForm = document.getElementById("newsForm");
+  if (!newsForm) return;
+
+  newsForm.addEventListener("submit", function (event) {
+    event.preventDefault();
+
+    const record = {
+      title: document.getElementById("newsTitle").value.trim(),
+      organization: document.getElementById("newsOrganization").value.trim(),
+      url: document.getElementById("newsURL").value.trim(),
+      claim: document.getElementById("newsClaim").value.trim(),
+      evidence: document.getElementById("newsEvidence").value.trim(),
+      date: new Date().toLocaleDateString()
+    };
+
+    let records = JSON.parse(
+      localStorage.getItem("truthguard_news") || "[]"
+    );
+
+    records.push(record);
+
+    localStorage.setItem(
+      "truthguard_news",
+      JSON.stringify(records)
+    );
+
+    displayNewsRecords();
+    newsForm.reset();
+
+    alert("News record saved successfully!");
+  });
+
+  displayNewsRecords();
+});
+
+function displayNewsRecords() {
+  const container = document.getElementById("newsRecords");
+  if (!container) return;
+
+  const records = JSON.parse(
+    localStorage.getItem("truthguard_news") || "[]"
+  );
+
+  container.innerHTML = "";
+
+  records.forEach(function (record) {
+    const item = document.createElement("div");
+
+    item.innerHTML = `
+      <h3>${escapeHTML(record.title)}</h3>
+      <p>Organization: ${escapeHTML(record.organization)}</p>
+      <p>News URL: ${escapeHTML(record.url)}</p>
+      <p>Claim: ${escapeHTML(record.claim)}</p>
+      <p>Evidence: ${escapeHTML(record.evidence)}</p>
+      <p>Saved: ${escapeHTML(record.date)}</p>
+      <p>Status: Pending Review</p>
+      <hr>
+    `;
+
+    container.appendChild(item);
+  });
+}
