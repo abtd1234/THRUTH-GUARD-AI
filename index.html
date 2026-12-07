@@ -22,6 +22,7 @@
   <button onclick="showSection('social')">Social Media</button>
   <button onclick="showSection('news')">News Verification</button>
   <button onclick="showSection('reports')">Reports</button>
+  <button onclick="showSection('admin')">Admin Verification</button>
 </nav>
 
 <main>
@@ -164,6 +165,28 @@
   <div id="reportRecords"></div>
 </section>
 
+<!-- ADMIN VERIFICATION SECTION -->
+<section id="admin" class="section hidden">
+
+  <h2>Admin Verification Dashboard</h2>
+
+  <p>Review submitted records and manage verification status.</p>
+
+  <h3>Pending Records</h3>
+
+  <div id="adminSummary">
+    <p>Pending: <strong id="adminPendingCount">0</strong></p>
+    <p>Approved: <strong id="adminApprovedCount">0</strong></p>
+    <p>Rejected: <strong id="adminRejectedCount">0</strong></p>
+  </div>
+
+  <button type="button" onclick="loadAdminRecords()">
+    Refresh Admin Records
+  </button>
+
+  <div id="adminRecords"></div>
+
+</section>
 </main>
 
 <script src="app.js"></script>
