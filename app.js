@@ -187,3 +187,66 @@ function displayBookRecords() {
     container.appendChild(item);
   });
 }
+// SOCIAL MEDIA VERIFICATION
+
+document.addEventListener("DOMContentLoaded", function () {
+  const socialForm = document.getElementById("socialForm");
+  if (!socialForm) return;
+
+  socialForm.addEventListener("submit", function (event) {
+    event.preventDefault();
+
+    const record = {
+      platform: document.getElementById("socialPlatform").value,
+      url: document.getElementById("socialURL").value.trim(),
+      claim: document.getElementById("socialClaim").value.trim(),
+      evidence: document.getElementById("socialEvidence").value.trim(),
+      date: new Date().toLocaleDateString()
+    };
+
+    let records = JSON.parse(
+      localStorage.getItem("truthguard_social") || "[]"
+    );
+
+    records.push(record);
+
+    localStorage.setItem(
+      "truthguard_social",
+      JSON.stringify(records)
+    );
+
+    displaySocialRecords();
+    socialForm.reset();
+
+    alert("Social media record saved successfully!");
+  });
+
+  displaySocialRecords();
+});
+
+function displaySocialRecords() {
+  const container = document.getElementById("socialRecords");
+  if (!container) return;
+
+  const records = JSON.parse(
+    localStorage.getItem("truthguard_social") || "[]"
+  );
+
+  container.innerHTML = "";
+
+  records.forEach(function (record) {
+    const item = document.createElement("div");
+
+    item.innerHTML = `
+      <h3>${escapeHTML(record.platform)}</h3>
+      <p>Post URL: ${escapeHTML(record.url)}</p>
+      <p>Claim: ${escapeHTML(record.claim)}</p>
+      <p>Evidence: ${escapeHTML(record.evidence)}</p>
+      <p>Saved: ${escapeHTML(record.date)}</p>
+      <p>Status: Pending Review</p>
+      <hr>
+    `;
+
+    container.appendChild(item);
+  });
+}
