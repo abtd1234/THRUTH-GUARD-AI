@@ -38,3 +38,86 @@ function changeLanguage() {
 
   document.documentElement.lang = currentLanguage;
 }
+// HISTORICAL DOCUMENT VERIFICATION
+
+document.addEventListener("DOMContentLoaded", function () {
+
+  const historyForm = document.getElementById("historyForm");
+
+  if (!historyForm) return;
+
+  historyForm.addEventListener("submit", function (event) {
+    event.preventDefault();
+
+    const record = {
+      title: document.getElementById("docTitle").value.trim(),
+      author: document.getElementById("docAuthor").value.trim(),
+      year: document.getElementById("docYear").value,
+      claim: document.getElementById("docClaim").value.trim(),
+      evidence: document.getElementById("docEvidence").value.trim(),
+      date: new Date().toLocaleDateString()
+    };
+
+    let records = JSON.parse(
+      localStorage.getItem("truthguard_history") || "[]"
+    );
+
+    records.push(record);
+
+    localStorage.setItem(
+      "truthguard_history",
+      JSON.stringify(records)
+    );
+
+    displayHistoryRecords();
+
+    historyForm.reset();
+
+    alert("Historical record saved successfully!");
+  });
+
+  displayHistoryRecords();
+});
+
+function displayHistoryRecords() {
+
+  const container = document.getElementById("historyRecords");
+
+  if (!container) return;
+
+  const records = JSON.parse(
+    localStorage.getItem("truthguard_history") || "[]"
+  );
+
+  container.innerHTML = "";
+
+  records.forEach(function (record, index) {
+
+    const item = document.createElement("div");
+
+    item.innerHTML = `
+      <h3>${escapeHTML(record.title)}</h3>
+      <p>Author: ${escapeHTML(record.author)}</p>
+      <p>Year: ${escapeHTML(record.year)}</p>
+      <p>Claim: ${escapeHTML(record.claim)}</p>
+      <p>Evidence: ${escapeHTML(record.evidence)}</p>
+      <p>Saved: ${escapeHTML(record.date)}</p>
+      <p>Status: Pending Review</p>
+      <hr>
+    `;
+
+    container.appendChild(item);
+  });
+}
+
+function escapeHTML(value) {
+  return String(value).replace(/[&<>"']/g, function (char) {
+    return {
+      "&": "&amp;",
+      "<": "&lt;",
+      ">": "&gt;",
+      '"': "&quot;",
+      "'": "&#39;"
+    }[char];
+  });
+}
