@@ -671,4 +671,5 @@ document.addEventListener("DOMContentLoaded", function () {
   prepareAdminRecords();
   loadAdminRecords();
   displayAdminRecords();
+updateVerificationStatistics();  
 });
