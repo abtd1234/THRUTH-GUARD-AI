@@ -65,10 +65,31 @@
 
 <section id="books" class="section hidden">
   <h2>Book Verification</h2>
-  <p>Examine books and historical references.</p>
-</section>
 
-<section id="social" class="section hidden">
+  <form id="bookForm">
+    <label>Book Title</label>
+    <input type="text" id="bookTitle" required placeholder="Enter book title">
+
+    <label>Author</label>
+    <input type="text" id="bookAuthor" placeholder="Enter author">
+
+    <label>Publication Year</label>
+    <input type="number" id="bookYear" placeholder="Enter year">
+
+    <label>Claim to Verify</label>
+    <textarea id="bookClaim" required placeholder="Enter the claim"></textarea>
+
+    <label>Reference or Evidence</label>
+    <textarea id="bookEvidence" required placeholder="Enter reference"></textarea>
+
+    <button type="submit">Save Book Record</button>
+  </form>
+
+  <h3>Saved Book Records</h3>
+  <div id="bookRecords"></div>
+</section>
+  
+  <section id="social" class="section hidden">
   <h2>Social Media Verification</h2>
   <p>Check claims shared on social media.</p>
 </section>
