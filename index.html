@@ -121,7 +121,28 @@
 
 <section id="news" class="section hidden">
   <h2>News Verification</h2>
-  <p>Compare news reports with reliable sources.</p>
+
+  <form id="newsForm">
+    <label>News Title</label>
+    <input type="text" id="newsTitle" required placeholder="Enter news title">
+
+    <label>News Organization</label>
+    <input type="text" id="newsOrganization" placeholder="Enter organization name">
+
+    <label>News URL</label>
+    <input type="url" id="newsURL" placeholder="Enter news link">
+
+    <label>Claim to Verify</label>
+    <textarea id="newsClaim" required placeholder="Enter the claim"></textarea>
+
+    <label>Supporting Evidence</label>
+    <textarea id="newsEvidence" required placeholder="Enter evidence or references"></textarea>
+
+    <button type="submit">Save News Record</button>
+  </form>
+
+  <h3>Saved News Records</h3>
+  <div id="newsRecords"></div>
 </section>
 
 <section id="reports" class="section hidden">
