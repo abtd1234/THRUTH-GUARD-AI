@@ -147,7 +147,21 @@
 
 <section id="reports" class="section hidden">
   <h2>Verification Reports</h2>
-  <p>Review verification results and evidence.</p>
+  <p>All submitted records and their review status.</p>
+
+  <div id="reportSummary">
+    <p>Historical Documents: <strong id="historyCount">0</strong></p>
+    <p>Books: <strong id="bookCount">0</strong></p>
+    <p>Social Media: <strong id="socialCount">0</strong></p>
+    <p>News: <strong id="newsCount">0</strong></p>
+    <p>Total Records: <strong id="totalCount">0</strong></p>
+  </div>
+
+  <button type="button" onclick="refreshReports()">
+    Refresh Reports
+  </button>
+
+  <div id="reportRecords"></div>
 </section>
 
 </main>
