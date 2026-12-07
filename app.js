@@ -580,3 +580,61 @@ document.addEventListener("DOMContentLoaded", function () {
   loadAdminRecords();
 
 });
+function updateNewsStatus(index, status) {
+  let records = JSON.parse(
+    localStorage.getItem("truthguard_news") || "[]"
+  );
+
+  if (!records[index]) {
+    alert("News record not found!");
+    return;
+  }
+
+  records[index].status = status;
+  records[index].updatedAt = new Date().toLocaleString();
+
+  localStorage.setItem(
+    "truthguard_news",
+    JSON.stringify(records)
+  );
+
+  alert("News status updated: " + status);
+
+  displayNewsRecords();
+  displayHistoryRecords();
+}
+
+function displayAdminRecords() {
+  const container = document.getElementById("adminRecords");
+
+  if (!container) return;
+
+  const records = JSON.parse(
+    localStorage.getItem("truthguard_news") || "[]"
+  );
+
+  container.innerHTML = "";
+
+  records.forEach(function(record, index) {
+    const item = document.createElement("div");
+
+    item.innerHTML = `
+      <h3>${escapeHTML(record.title || "Untitled")}</h3>
+      <p>Status: ${escapeHTML(record.status || "Pending")}</p>
+
+      <button onclick="updateNewsStatus(${index}, 'Under Review')">
+        Under Review
+      </button>
+
+      <button onclick="updateNewsStatus(${index}, 'Approved')">
+        Approve
+      </button>
+
+      <button onclick="updateNewsStatus(${index}, 'Rejected')">
+        Reject
+      </button>
+    `;
+
+    container.appendChild(item);
+  });
+}
