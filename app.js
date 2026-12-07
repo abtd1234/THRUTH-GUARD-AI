@@ -667,3 +667,8 @@ function updateVerificationStatistics() {
   document.getElementById("approvedNews").textContent = approved;
   document.getElementById("rejectedNews").textContent = rejected;
 }
+document.addEventListener("DOMContentLoaded", function () {
+  prepareAdminRecords();
+  loadAdminRecords();
+  displayAdminRecords();
+});
