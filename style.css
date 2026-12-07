@@ -129,3 +129,37 @@ main {
     font-size: 23px;
   }
 }
+/* VERIFICATION STATISTICS */
+
+.statistics-container {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 15px;
+  margin: 25px 0;
+}
+
+.stat-card {
+  background: white;
+  padding: 22px;
+  border-radius: 12px;
+  text-align: center;
+  box-shadow: 0 3px 10px rgba(0,0,0,0.08);
+}
+
+.stat-card h3 {
+  color: #10243a;
+  font-size: 16px;
+  margin-bottom: 12px;
+}
+
+.stat-card p {
+  color: #2563eb;
+  font-size: 30px;
+  font-weight: bold;
+}
+
+@media (max-width: 500px) {
+  .statistics-container {
+    grid-template-columns: 1fr 1fr;
+  }
+}
