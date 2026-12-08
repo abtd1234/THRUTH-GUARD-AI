@@ -675,3 +675,33 @@ document.addEventListener("DOMContentLoaded", function () {
   displayAdminRecords();
 updateVerificationStatistics();  
 });
+function displayVerificationHistory() {
+
+  const container = document.getElementById("historyRecords");
+
+  if (!container) return;
+
+  const records = JSON.parse(
+    localStorage.getItem("truthguard_history") || "[]"
+  );
+
+  container.innerHTML = "";
+
+  if (records.length === 0) {
+    container.innerHTML = "<p>No verification history available.</p>";
+    return;
+  }
+
+  records.forEach(record => {
+
+    const item = document.createElement("div");
+
+    item.innerHTML = `
+      <h3>${escapeHTML(record.title)}</h3>
+      <p>Status: ${escapeHTML(record.status)}</p>
+    `;
+
+    container.appendChild(item);
+
+  });
+}
