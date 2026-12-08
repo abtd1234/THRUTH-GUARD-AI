@@ -682,23 +682,27 @@ function displayVerificationHistory() {
   if (!container) return;
 
   const records = JSON.parse(
-    localStorage.getItem("truthguard_history") || "[]"
+    localStorage.getItem("truthguard_admin_history") || "[]"
   );
 
   container.innerHTML = "";
 
   if (records.length === 0) {
-    container.innerHTML = "<p>No verification history available.</p>";
+    container.innerHTML =
+      "<p>No verification history available.</p>";
     return;
   }
 
-  records.forEach(record => {
+  records.slice().reverse().forEach(record => {
 
     const item = document.createElement("div");
 
     item.innerHTML = `
-      <h3>${escapeHTML(record.title)}</h3>
-      <p>Status: ${escapeHTML(record.status)}</p>
+      <h3>Record ID: ${escapeHTML(String(record.recordId))}</h3>
+      <p>Category: ${escapeHTML(record.category)}</p>
+      <p>Previous Status: ${escapeHTML(record.oldStatus)}</p>
+      <p>New Status: ${escapeHTML(record.newStatus)}</p>
+      <p>Date: ${escapeHTML(record.date)}</p>
     `;
 
     container.appendChild(item);
