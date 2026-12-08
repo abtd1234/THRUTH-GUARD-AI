@@ -703,7 +703,14 @@ function displayVerificationHistory() {
 <p>Record ID: ${escapeHTML(String(record.recordId))}</p>
       <p>Category: ${escapeHTML(record.category)}</p>
       <p>Previous Status: ${escapeHTML(record.oldStatus)}</p>
-      <p>New Status: ${escapeHTML(record.newStatus)}</p>
+    <p>
+  New Status:
+  <strong style="color: ${
+    record.newStatus === "Approved" ? "green" : "red"
+  }">
+    ${escapeHTML(record.newStatus)}
+  </strong>
+</p>  
       <p>Date: ${escapeHTML(record.date)}</p>
     `;
 
