@@ -584,6 +584,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
 });
 function updateNewsStatus(index, status) {
+
   let records = JSON.parse(
     localStorage.getItem("truthguard_news") || "[]"
   );
@@ -601,11 +602,26 @@ function updateNewsStatus(index, status) {
     JSON.stringify(records)
   );
 
-  alert("News status updated: " + status);
+  // Save approved and rejected records to history
+  if (status === "Approved" || status === "Rejected") {
 
-  displayNewsRecords();
-  displayHistoryRecords();
-}
+    let history = JSON.parse(
+      localStorage.getItem("truthguard_history") || "[]"
+    );
+
+    history.push({
+      title: records[index].title || "Untitled",
+      organization: records[index].organization || "",
+      claim: records[index].claim || "",
+      status: status,
+      updatedAt: records[index].updatedAt
+    });
+
+    localStorage.setItem(
+      "truthguard_history",
+      JSON.stringify(history)
+    );
+  }
 function displayAdminRecords() {
   const container = document.getElementById("adminRecords");
   if (!container) return;
