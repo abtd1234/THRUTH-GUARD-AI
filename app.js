@@ -556,15 +556,16 @@ function updateAdminStatus(key, recordId, newStatus) {
     localStorage.getItem("truthguard_admin_history") || "[]"
   );
 
-  history.push({
+history.push({
     recordId: recordId,
+    title: records[index].title || "Untitled News",
     category: key,
     oldStatus: oldStatus,
     newStatus: newStatus,
     date: new Date().toLocaleString()
-  });
-
-  localStorage.setItem(
+});
+  
+    localStorage.setItem(
     "truthguard_admin_history",
     JSON.stringify(history)
   );
