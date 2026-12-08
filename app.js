@@ -705,3 +705,6 @@ function displayVerificationHistory() {
 
   });
 }
+document.addEventListener("DOMContentLoaded", function () {
+  displayVerificationHistory();
+});
