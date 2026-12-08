@@ -699,7 +699,8 @@ function displayVerificationHistory() {
     const item = document.createElement("div");
 
     item.innerHTML = `
-      <h3>Record ID: ${escapeHTML(String(record.recordId))}</h3>
+      <h3>${escapeHTML(record.title || "Untitled News")}</h3>
+<p>Record ID: ${escapeHTML(String(record.recordId))}</p>
       <p>Category: ${escapeHTML(record.category)}</p>
       <p>Previous Status: ${escapeHTML(record.oldStatus)}</p>
       <p>New Status: ${escapeHTML(record.newStatus)}</p>
